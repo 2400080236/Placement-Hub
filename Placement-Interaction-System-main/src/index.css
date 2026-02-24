@@ -1,0 +1,535 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Job Placement System Design System */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 200 19% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 19% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 19% 18%;
+
+    --primary: 174 100% 27%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 174 100% 37%;
+
+    --secondary: 170 100% 15%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 180 10% 90%;
+    --muted-foreground: 200 10% 40%;
+
+    --accent: 187 71% 50%;
+    --accent-foreground: 200 19% 18%;
+
+    --success: 142 76% 47%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 93% 58%;
+    --warning-foreground: 45 30% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 10% 85%;
+    --input: 200 10% 90%;
+    --ring: 174 100% 27%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(174 100% 27%), hsl(187 71% 50%), hsl(170 100% 15%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(180 20% 98%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(var(--primary) / 0.1);
+    --shadow-card: 0 8px 32px -8px hsl(var(--primary) / 0.15);
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.2);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 247 30% 92%;
+
+    --card: 224 20% 10%;
+    --card-foreground: 247 30% 92%;
+
+    --popover: 224 20% 10%;
+    --popover-foreground: 247 30% 92%;
+
+    --primary: 187 75% 48%;
+    --primary-foreground: 200 30% 8%;
+    --primary-glow: 187 80% 58%;
+
+    --secondary: 190 60% 18%;
+    --secondary-foreground: 187 40% 85%;
+
+    --muted: 200 30% 14%;
+    --muted-foreground: 200 20% 55%;
+
+    --accent: 174 80% 40%;
+    --accent-foreground: 200 30% 8%;
+
+    --success: 142 76% 57%;
+    --success-foreground: 224 20% 8%;
+
+    --warning: 45 93% 68%;
+    --warning-foreground: 45 30% 10%;
+
+    --destructive: 0 72% 61%;
+    --destructive-foreground: 224 20% 8%;
+
+    --border: 224 20% 18%;
+    --input: 224 20% 15%;
+    --ring: 187 75% 48%;
+
+    /* Dark mode gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(200 85% 14%), hsl(187 80% 24%), hsl(174 90% 20%));
+    --gradient-card: linear-gradient(145deg, hsl(224 20% 10%), hsl(224 20% 12%));
+
+    /* Dark shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 8px 32px -8px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.3);
+  }
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 50% 0%, hsl(var(--primary) / 0.18), transparent 60%),
+      linear-gradient(to right, hsl(var(--primary) / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--primary) / 0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 50px 50px, 50px 50px;
+    background-attachment: fixed;
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+}
+
+@layer components {
+  .btn-gradient {
+    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-soft hover:shadow-glow transition-smooth;
+  }
+
+  .card-elevated {
+    @apply gradient-card shadow-card border border-border/50 transition-smooth hover:shadow-glow;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-pending {
+    @apply status-badge bg-warning/10 text-warning-foreground border border-warning/20;
+  }
+
+  .status-approved {
+    @apply status-badge bg-success/10 text-success-foreground border border-success/20;
+  }
+
+  .status-rejected {
+    @apply status-badge bg-destructive/10 text-destructive-foreground border border-destructive/20;
+  }
+}
+
+/* ============================================================
+   DASHBOARD DESIGN SYSTEM — scoped to dashboard routes only
+   Does NOT affect landing page, login, or register pages.
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Sidebar */
+    --db-sidebar-width: 240px;
+    --db-sidebar-collapsed: 64px;
+    --db-sidebar-bg: #ffffff;
+    --db-sidebar-border: rgba(148, 163, 184, 0.55);
+
+    /* Topbar */
+    --db-topbar-bg: #ffffff;
+    --db-topbar-border: rgba(148, 163, 184, 0.45);
+    --db-topbar-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+
+    /* Content background — perceptible slate-blue tint */
+    --db-content-bg: #DDE4EE;
+
+    /* Cards & surfaces — white with clear border */
+    --db-card-bg: #ffffff;
+    --db-card-border: rgba(148, 163, 184, 0.5);
+
+    /* Text */
+    --db-text-primary: #1E293B;
+    --db-text-secondary: #64748B;
+    --db-text-muted: #94A3B8;
+
+    /* Nav item */
+    --db-nav-text: #475569;
+    --db-nav-hover-bg: #EEF2F7;
+    --db-nav-hover-text: #0F172A;
+
+    /* Input */
+    --db-input-bg: #F1F5F9;
+    --db-input-border: #CBD5E1;
+
+    /* Table row hover */
+    --db-row-hover: rgba(226, 232, 240, 0.7);
+
+    /* Divider */
+    --db-divider: rgba(148, 163, 184, 0.4);
+
+    /* Admin accent */
+    --db-admin-primary: #3730A3;
+    --db-admin-accent: #6366F1;
+    --db-admin-banner: linear-gradient(135deg, #1E1B4B, #3730A3, #4338CA);
+
+    /* Subtle transitions */
+    --db-transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Dark mode overrides ── */
+  .dark {
+    --db-sidebar-bg: hsl(222 40% 12%);
+    --db-sidebar-border: rgba(99, 120, 160, 0.3);
+
+    --db-topbar-bg: hsl(222 40% 12%);
+    --db-topbar-border: rgba(99, 120, 160, 0.25);
+    --db-topbar-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+
+    --db-content-bg: hsl(222 47% 8%);
+
+    --db-card-bg: hsl(224 24% 17%);
+    --db-card-border: rgba(99, 120, 160, 0.35);
+
+    --db-text-primary: #E2E8F0;
+    --db-text-secondary: #94A3B8;
+    --db-text-muted: #64748B;
+
+    --db-nav-text: #94A3B8;
+    --db-nav-hover-bg: rgba(51, 65, 85, 0.5);
+    --db-nav-hover-text: #E2E8F0;
+
+    --db-input-bg: hsl(224 20% 13%);
+    --db-input-border: rgba(51, 65, 85, 0.7);
+
+    --db-row-hover: rgba(51, 65, 85, 0.3);
+    --db-divider: rgba(51, 65, 85, 0.5);
+  }
+}
+
+/* Page-load fade + slight rise — very subtle, professional */
+@keyframes db-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sidebar width transition */
+@keyframes db-sidebar-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@layer components {
+
+  /* Dashboard content fade-in */
+  .db-content-enter {
+    animation: db-fade-up 0.22s ease both;
+  }
+
+  /* Solid sidebar */
+  .db-sidebar {
+    background: var(--db-sidebar-bg);
+    border-right: 1.5px solid var(--db-sidebar-border);
+    transition: width var(--db-transition);
+    will-change: width;
+  }
+
+  /* Solid topbar with clear shadow */
+  .db-topbar {
+    background: var(--db-topbar-bg);
+    border-bottom: 1.5px solid var(--db-topbar-border);
+    box-shadow: var(--db-topbar-shadow);
+  }
+
+  /* Stat card with gradient left border */
+  .db-stat-card {
+    background: var(--db-card-bg);
+    border: 1px solid var(--db-card-border);
+    border-left: 3px solid transparent;
+    background-clip: padding-box;
+    @apply rounded-xl p-5;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+    transition: box-shadow var(--db-transition), transform var(--db-transition);
+  }
+
+  .db-stat-card:hover {
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+    transform: translateY(-1px);
+  }
+
+  /* Content card */
+  .db-card {
+    background: var(--db-card-bg);
+    border: 1px solid var(--db-card-border);
+    @apply rounded-xl;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+    transition: box-shadow var(--db-transition), transform var(--db-transition);
+  }
+
+  .db-card:hover {
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.11);
+  }
+
+  .dark .db-stat-card {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .dark .db-stat-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  .dark .db-card {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .dark .db-card:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Job / content card with hover lift */
+  .db-card-lift {
+    @apply db-card cursor-pointer;
+  }
+
+  .db-card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+  }
+
+  /* Sidebar navigation item */
+  .db-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--db-nav-text);
+    transition: background var(--db-transition), color var(--db-transition);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .db-nav-item:hover {
+    background: var(--db-nav-hover-bg);
+    color: var(--db-nav-hover-text);
+  }
+
+  .db-nav-item.active {
+    background: hsl(var(--primary) / 0.12);
+    color: hsl(var(--primary));
+  }
+
+  /* Hero welcome banner shared across roles */
+  .db-hero-banner {
+    @apply rounded-xl p-6 relative overflow-hidden;
+    background: var(--gradient-hero);
+  }
+
+  /* Admin hero override */
+  .db-hero-banner-admin {
+    @apply rounded-xl p-6 relative overflow-hidden;
+    background: var(--db-admin-banner);
+  }
+
+  /* Status badges — clean pill style */
+  .db-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .db-badge-success {
+    @apply db-badge;
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+
+  .dark .db-badge-success {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34D399;
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+
+  .db-badge-pending {
+    @apply db-badge;
+    background: rgba(245, 158, 11, 0.12);
+    color: #B45309;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+  }
+
+  .dark .db-badge-pending {
+    background: rgba(245, 158, 11, 0.18);
+    color: #FCD34D;
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+
+  .db-badge-rejected {
+    @apply db-badge;
+    background: rgba(239, 68, 68, 0.10);
+    color: #DC2626;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+  }
+
+  .dark .db-badge-rejected {
+    background: rgba(239, 68, 68, 0.18);
+    color: #FCA5A5;
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+
+  .db-badge-info {
+    @apply db-badge;
+    background: rgba(59, 130, 246, 0.10);
+    color: #2563EB;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+  }
+
+  .dark .db-badge-info {
+    background: rgba(59, 130, 246, 0.18);
+    color: #93C5FD;
+    border-color: rgba(59, 130, 246, 0.3);
+  }
+
+  .db-badge-role {
+    @apply db-badge;
+    background: var(--db-nav-hover-bg);
+    color: var(--db-text-secondary);
+    border: 1px solid var(--db-card-border);
+  }
+
+  /* Primary action button */
+  .db-btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    box-shadow: 0 2px 8px hsl(var(--primary) / 0.25);
+    transition: box-shadow var(--db-transition), transform var(--db-transition);
+  }
+
+  .db-btn-primary:hover {
+    box-shadow: 0 4px 14px hsl(var(--primary) / 0.35);
+    transform: translateY(-1px);
+  }
+
+  /* Outline button */
+  .db-btn-outline {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium;
+    color: var(--db-text-primary);
+    background: var(--db-card-bg);
+    border: 1px solid var(--db-card-border);
+    transition: box-shadow var(--db-transition), border-color var(--db-transition), background var(--db-transition);
+  }
+
+  .db-btn-outline:hover {
+    border-color: var(--db-text-muted);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+  }
+
+  .dark .db-btn-outline {
+    color: var(--db-text-primary);
+    background: hsl(224 24% 22%);
+    border-color: rgba(99, 120, 160, 0.45);
+  }
+
+  .dark .db-btn-outline:hover {
+    background: hsl(224 24% 26%);
+    border-color: rgba(99, 120, 160, 0.65);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  /* ── Theme-aware form fields ── */
+  .db-input {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--db-input-border);
+    background: var(--db-input-bg);
+    color: var(--db-text-primary);
+    font-size: 0.875rem;
+    transition: border-color var(--db-transition), box-shadow var(--db-transition);
+    outline: none;
+  }
+
+  .db-input::placeholder {
+    color: var(--db-text-muted);
+  }
+
+  .db-input:focus {
+    border-color: hsl(var(--primary) / 0.6);
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12);
+  }
+
+  /* date input calendar icon in dark mode */
+  .dark .db-input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.7);
+  }
+}
